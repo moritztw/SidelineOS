@@ -1,0 +1,12 @@
+{
+  "slug": "dev-git-tools",
+  "pluginId": "dev-git-tools",
+  "name": "Dev Git-Build-Tools",
+  "description": "Klont, baut und aktualisiert Plugins direkt aus Git-Branches (nur Entwicklung).",
+  "version": "0.3.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "dev",
+  "navigationSection": null,
+  "repository": "moritztw/SidelineOS-dev-git-tools",
+  "syncedAt": "2026-12-14T12:30:56.291Z"
+}
