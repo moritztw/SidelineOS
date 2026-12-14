@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+.vitepress/cache/
+.vitepress/dist/
+.env
+.DS_Store
