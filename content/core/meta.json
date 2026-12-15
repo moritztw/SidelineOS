@@ -1,0 +1,12 @@
+{
+  "slug": "core",
+  "pluginId": "core",
+  "name": "SidelineOS Core",
+  "description": "Modulare, sportartneutrale Plattform-Laufzeit für SidelineOS.",
+  "version": "0.3.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "core",
+  "navigationSection": null,
+  "repository": "moritztw/SidelineOS-core",
+  "syncedAt": "2026-12-15T16:02:24.127Z"
+}
