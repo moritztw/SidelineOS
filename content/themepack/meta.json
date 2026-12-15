@@ -1,0 +1,12 @@
+{
+  "slug": "themepack",
+  "pluginId": "themepack",
+  "name": "ThemePack",
+  "description": "Kuratierte Theme-Engine-2.0-Presets (Offline-Grundstamm) und dynamischer HTTPS-Theme-Katalog mit Sysadmin-Verwaltung.",
+  "version": "0.5.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "core",
+  "navigationSection": null,
+  "repository": "moritztw/SidelineOS-themepack",
+  "syncedAt": "2026-12-15T08:49:07.521Z"
+}
