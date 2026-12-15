@@ -88,6 +88,14 @@ export default defineConfig({
     /\.\.\/deploy\//,
     /Dockerfile/
   ],
+  buildEnd(siteConfig) {
+    const src = path.resolve(__dirname, '../docs/assets/sidelineos-logo.svg')
+    const destDir = path.join(siteConfig.outDir, 'docs/assets')
+    if (fs.existsSync(src)) {
+      fs.mkdirSync(destDir, { recursive: true })
+      fs.copyFileSync(src, path.join(destDir, 'sidelineos-logo.svg'))
+    }
+  },
   themeConfig: {
     logo: '/docs/assets/sidelineos-logo.svg',
     nav: [
