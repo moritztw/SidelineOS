@@ -1,0 +1,10 @@
+{
+  "slug": "pdfme",
+  "pluginId": "pdfme",
+  "name": "PDF-Templates (pdfme)",
+  "version": "0.3.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "creation",
+  "repository": "moritztw/sidelineos-pdfme",
+  "syncedAt": "2026-12-15T14:16:54.367Z"
+}
