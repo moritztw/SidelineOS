@@ -30,7 +30,10 @@ export default defineConfig({
   description: 'Modulare Open-Source-Plattform für Coaching & Team-Organisation',
   base: '/',
   cleanUrls: true,
-  srcExclude: ['content/*/README.md', '**/handshakes/**'],
+  srcExclude: ['README.md', 'content/*/README.md', '**/handshakes/**'],
+  ignoreDeadLinks: [
+    /handshakes\//
+  ],
   themeConfig: {
     logo: '/docs/assets/sidelineos-logo.svg',
     nav: [
