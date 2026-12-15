@@ -32,7 +32,6 @@ function getModules(): ModuleMeta[] {
       }
     })
 
-  // "core" immer zuerst, danach alphabetisch nach Modulname
   return modules.sort((a, b) => {
     if (a.slug === 'core') return -1
     if (b.slug === 'core') return 1
@@ -93,7 +92,10 @@ export default defineConfig({
     logo: '/docs/assets/sidelineos-logo.svg',
     nav: [
       { text: 'Start', link: '/' },
-      { text: 'Docs-as-Code Standard', link: '/docs/docs-as-code-standard' }
+      { text: 'Überblick', link: '/content/core/docs/01-ueberblick' },
+      { text: 'Nutzer', link: '/content/core/docs/02-nutzer-dokumentation' },
+      { text: 'Admin', link: '/content/core/docs/03-administration' },
+      { text: 'Entwicklung', link: '/content/core/docs/04-entwicklung' }
     ],
     sidebar: getSectionSidebar(),
     search: { provider: 'local' },
