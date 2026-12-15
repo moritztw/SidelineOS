@@ -33,7 +33,7 @@ npm run pack:plugin      # Erzeugt build-release/themepack.tar.gz (+ .sha256 + p
 ├── catalog-repo/                   # Eigenständige Vorlage für SidelineOS-theme-catalog (nicht im Tarball)
 ├── scripts/
 │   ├── sync-themes.mjs             # Synchronisiert themes/*.json deterministisch nach plugin.json
-│   ├── build.mjs                   # esbuild-Bundles -> dist/client.js & dist/server.js
+│   ├── build.mjs                   # esbuild- & Tailwind-v4-Build -> dist/client.js, dist/client.css & dist/server.js
 │   └── pack.mjs                    # USTAR-konformes .tar.gz ohne Fremd-Abhängigkeiten
 └── src/
     ├── client.tsx                  # SDK-v3.0-Client-Einstieg (SettingsPanel + ErrorBoundary)
