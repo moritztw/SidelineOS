@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/sidelineos-logo.svg" alt="SidelineOS Logo" width="140" />
+  <img src="./docs/assets/sidelineos-logo.svg" alt="SidelineOS Logo" width="140" />
 </p>
 
 # SidelineOS
