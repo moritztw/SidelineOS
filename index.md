@@ -6,7 +6,7 @@ hero:
   text: "Von Coaches für Coaches"
   tagline: "Modulare Open-Source-Plattform für Coaching, Taktik, Videoanalyse und Team-Organisation (SDK v3.0)."
   image:
-    src: /docs/assets/sidelineos-logo.svg
+    src: ./docs/assets/sidelineos-logo.svg
     alt: SidelineOS Logo
   actions:
     - theme: brand
