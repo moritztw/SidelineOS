@@ -28,8 +28,9 @@ function getModuleSidebar() {
 export default defineConfig({
   title: 'SidelineOS',
   description: 'Modulare Open-Source-Plattform für Coaching & Team-Organisation',
-  base: '/SidelineOS/',
+  base: '/',
   cleanUrls: true,
+  srcExclude: ['content/*/README.md', '**/handshakes/**'],
   themeConfig: {
     logo: '/docs/assets/sidelineos-logo.svg',
     nav: [
