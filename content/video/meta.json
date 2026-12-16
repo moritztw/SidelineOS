@@ -1,0 +1,10 @@
+{
+  "slug": "video",
+  "pluginId": "video",
+  "name": "Videoanalyse",
+  "version": "3.0.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "tactics",
+  "repository": "moritztw/SidelineOS-video",
+  "syncedAt": "2026-12-16T20:47:40.684Z"
+}
