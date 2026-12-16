@@ -1,0 +1,12 @@
+{
+  "slug": "calendar",
+  "pluginId": "calendar",
+  "name": "Kalender",
+  "description": "Termine, Trainings, Spiele und übergreifende Terminplanung für Bereiche und persönliche Ansichten.",
+  "version": "1.0.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "organisation",
+  "navigationSection": "organisation",
+  "repository": "moritztw/SidelineOS-calendar",
+  "syncedAt": "2026-12-16T17:32:54.083Z"
+}
