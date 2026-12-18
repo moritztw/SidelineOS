@@ -1,0 +1,10 @@
+{
+  "slug": "attendance",
+  "pluginId": "attendance",
+  "name": "Anwesenheit",
+  "version": "3.0.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "organisation",
+  "repository": "moritztw/SidelineOS-attendance",
+  "syncedAt": "2026-12-18T09:23:51.971Z"
+}
