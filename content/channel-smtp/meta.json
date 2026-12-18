@@ -1,0 +1,12 @@
+{
+  "slug": "channel-smtp",
+  "pluginId": "channel-smtp",
+  "name": "E-Mail (SMTP)",
+  "description": "Versendet SidelineOS-Benachrichtigungen und Einladungen per SMTP.",
+  "version": "2.0.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "core",
+  "navigationSection": null,
+  "repository": "moritztw/SidelineOS-channel-smtp",
+  "syncedAt": "2026-12-18T10:43:50.386Z"
+}
