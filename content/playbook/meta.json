@@ -1,0 +1,12 @@
+{
+  "slug": "playbook",
+  "pluginId": "playbook",
+  "name": "Playbook Generator",
+  "description": "Interaktiver Playbook-, Drillbook- & Taktik-Editor für SidelineOS inkl. Formationen, .play.md-Export, GitHub-Sync und Druck-/PDF-Ausgabe.",
+  "version": "3.0.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "creation",
+  "navigationSection": "creation",
+  "repository": "moritztw/SidelineOS-playbook",
+  "syncedAt": "2026-12-18T08:22:16.639Z"
+}
