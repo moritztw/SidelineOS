@@ -1,0 +1,63 @@
+name: Build LLM Documentation
+
+on:
+  push:
+    branches:
+      - main # ggf. anpassen, falls dein Default-Branch anders heißt
+    paths:
+      - 'content/*/docs/04-entwicklung.md'
+  workflow_dispatch: # optional: auch manuell in GitHub startbar
+
+permissions:
+  contents: write
+
+jobs:
+  bundle-docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Plugin-Dokus zusammenfassen
+        run: |
+          OUTPUT="llms-full-dev.md"
+          
+          {
+            echo "# SidelineOS – Entwicklungsdokumentation (Plugins)"
+            echo ""
+            echo "_Automatisch generiert am $(date -u '+%Y-%m-%d %H:%M UTC')_"
+            echo ""
+          } > "$OUTPUT"
+
+          # Alphabetisch sortiert über alle passenden Dateien iterieren
+          for file in $(find content -type f -path 'content/*/docs/04-entwicklung.md' | sort); do
+            # Plugin-Namen aus dem Pfad extrahieren: content/<pluginname>/docs/04-entwicklung.md
+            plugin=$(echo "$file" | cut -d'/' -f2)
+
+            {
+              echo "---"
+              echo ""
+              echo "# Plugin: ${plugin}"
+              echo "_Quelle: \`${file}\`_"
+              echo ""
+              cat "$file"
+              echo ""
+              echo ""
+            } >> "$OUTPUT"
+          done
+
+      - name: Zusammengefasste Datei committen und pushen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add llms-full-dev.md
+
+          if git diff --staged --quiet; then
+            echo "Keine Änderungen an der LLM-Doku."
+            exit 0
+          fi
+
+          git commit -m "docs: update llms-full-dev.md [skip ci]"
+          git push
