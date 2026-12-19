@@ -1,6 +1,6 @@
 # SidelineOS – Entwicklungsdokumentation (Plugins)
 
-_Automatisch generiert am 2026-12-19 20:26 UTC_
+_Automatisch generiert am 2026-12-19 20:41 UTC_
 
 ---
 
@@ -179,7 +179,8 @@ SidelineOS-calendar/
 │   └── server.js                  # Backend-ESM-Bundle (backendPlugin & default)
 ├── migrations/
 │   ├── 001_init_plugin_calendar.sql
-│   └── 002_ical_single_feed_per_scope.sql
+│   ├── 002_ical_single_feed_per_scope.sql
+│   └── 003_series_materialized_flag.sql
 ├── scripts/
 │   └── build-plugin.mjs
 └── src/
@@ -200,8 +201,8 @@ SidelineOS-calendar/
 ## API-Routen, Entity-System & Kontext-Slots
 
 - **Authentifizierte Routen** unter `/api/v3/plugins/calendar/*`:
-  - `GET /events`, `POST /events`
-  - `GET /events/:id`, `PATCH /events/:id`, `DELETE /events/:id`, `POST /events/:id/cancel`
+  - `GET /events`, `POST /events` (materialisiert Serien automatisch in eigenständige Einzeltermine mit eigener ID & URI)
+  - `GET /events/:id`, `PATCH /events/:id` (`applyToSeries: "single" | "future" | "all"`), `DELETE /events/:id?scope=single|future|all`, `POST /events/:id/cancel` (`applyToSeries`)
   - `GET /events/:id/export.ics`, `GET /export.ics`
   - `POST /events/:id/grants`, `DELETE /events/:id/grants`
   - `GET /feed`, `POST /feed/rotate` (ein persistenter iCal-Abo-Link pro Instanz)
