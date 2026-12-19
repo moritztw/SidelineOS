@@ -82,18 +82,29 @@ export default defineConfig({
   description: 'Modulare Open-Source-Plattform für Coaching & Team-Organisation',
   base: '/',
   cleanUrls: true,
-  srcExclude: ['README.md', 'content/*/README.md', '**/handshakes/**'],
+  srcExclude: ['README.md', 'content/*/README.md', '**/handshakes/**', 'llms*.md'],
   ignoreDeadLinks: [
     /handshakes\//,
     /\.\.\/deploy\//,
     /Dockerfile/
   ],
   buildEnd(siteConfig) {
-    const src = path.resolve(__dirname, '../docs/assets/sidelineos-logo.svg')
+    const rootDir = path.resolve(__dirname, '..')
+
+    const src = path.join(rootDir, 'docs/assets/sidelineos-logo.svg')
     const destDir = path.join(siteConfig.outDir, 'docs/assets')
     if (fs.existsSync(src)) {
       fs.mkdirSync(destDir, { recursive: true })
       fs.copyFileSync(src, path.join(destDir, 'sidelineos-logo.svg'))
+    }
+
+    for (const file of fs.readdirSync(rootDir)) {
+      if (/^llms.*\.(md|txt)$/i.test(file)) {
+        const fullPath = path.join(rootDir, file)
+        if (fs.statSync(fullPath).isFile()) {
+          fs.copyFileSync(fullPath, path.join(siteConfig.outDir, file))
+        }
+      }
     }
   },
   themeConfig: {
