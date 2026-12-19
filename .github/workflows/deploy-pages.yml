@@ -30,6 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Move LLM exports to public
+        run: |
+          mkdir -p public
+          for f in llms*.md llms*.txt; do
+            [ -f "$f" ] && mv "$f" public/
+          done
+
       - name: Build VitePress site
         run: npm run docs:build
 
