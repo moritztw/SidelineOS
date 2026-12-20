@@ -1,0 +1,12 @@
+{
+  "slug": "templateplugin",
+  "pluginId": "templateplugin",
+  "name": "Template-Referenz",
+  "description": "Minimales Full-Stack-Referenzmodul für SidelineOS v0.3.0 mit Spaces, Freigaben, Entitäten und Kennzahlen.",
+  "version": "3.0.0",
+  "sdkVersion": "3.0",
+  "catalogCategory": "dev",
+  "navigationSection": "tools",
+  "repository": "moritztw/SidelineOS-templateplugin",
+  "syncedAt": "2026-12-20T11:28:24.429Z"
+}
