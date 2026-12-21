@@ -15,6 +15,27 @@ const SECTIONS = [
   { key: '04-entwicklung', title: '04 – Entwicklung' }
 ]
 
+const CURRENT_BASE = process.env.VP_BASE || '/'
+const CURRENT_VERSION = process.env.VP_VERSION || 'dev (main)'
+
+function getVersionNav() {
+  const versionsFile = path.resolve(__dirname, 'versions.json')
+  if (!fs.existsSync(versionsFile)) {
+    return { text: `Version: ${CURRENT_VERSION}`, items: [{ text: 'dev (main)', link: '/' }] }
+  }
+  const versions: Array<{ text: string; link: string }> = JSON.parse(
+    fs.readFileSync(versionsFile, 'utf-8')
+  )
+  return {
+    text: `Version: ${CURRENT_VERSION}`,
+    items: versions.map((v) => ({
+      text: v.text,
+      link: v.link,
+      target: '_self' // erzwingt echten Seitenwechsel zwischen den Sub-Builds
+    }))
+  }
+}
+
 function getModules(): ModuleMeta[] {
   const contentDir = path.resolve(__dirname, '../content')
   if (!fs.existsSync(contentDir)) return []
@@ -80,7 +101,7 @@ function getSectionSidebar() {
 export default defineConfig({
   title: 'SidelineOS',
   description: 'Modulare Open-Source-Plattform für Coaching & Team-Organisation',
-  base: '/',
+  base: CURRENT_BASE,
   cleanUrls: true,
   srcExclude: ['README.md', 'content/*/README.md', '**/handshakes/**', 'llms*.md'],
   ignoreDeadLinks: [
@@ -114,7 +135,8 @@ export default defineConfig({
       { text: 'Überblick', link: '/content/core/docs/01-ueberblick' },
       { text: 'Nutzer', link: '/content/core/docs/02-nutzer-dokumentation' },
       { text: 'Admin', link: '/content/core/docs/03-administration' },
-      { text: 'Entwicklung', link: '/content/core/docs/04-entwicklung' }
+      { text: 'Entwicklung', link: '/content/core/docs/04-entwicklung' },
+      getVersionNav()
     ],
     sidebar: getSectionSidebar(),
     search: { provider: 'local' },
