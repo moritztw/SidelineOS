@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
+  release:
+    types: [published, prereleased, edited, deleted]
   workflow_dispatch:
 
 permissions:
@@ -19,8 +23,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout (inkl. Tags)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -30,8 +36,49 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build VitePress site
+      - name: Generate versions.json
+        run: |
+          node -e '
+            const { execSync } = require("child_process");
+            const fs = require("fs");
+            const raw = execSync("git tag --list \"v*\" --sort=-creatordate").toString().trim();
+            const tags = raw ? raw.split("\n").filter(Boolean) : [];
+            const versions = [
+              { text: "dev (main)", link: "/" },
+              ...tags.map(tag => ({ text: tag, link: `/${tag}/` }))
+            ];
+            fs.writeFileSync(".vitepress/versions.json", JSON.stringify(versions, null, 2));
+            fs.writeFileSync("tags.txt", tags.join("\n"));
+          '
+
+      - name: Build main (dev)
+        env:
+          VP_BASE: /
+          VP_VERSION: "dev (main)"
         run: npm run docs:build
+
+      - name: Build versioned releases (inkl. Pre-Releases)
+        run: |
+          cp .vitepress/config.mts /tmp/config.mts.latest
+          cp .vitepress/versions.json /tmp/versions.json.latest
+
+          while IFS= read -r tag; do
+            [ -z "$tag" ] && continue
+            echo ">>> Building docs for $tag"
+            git worktree add "/tmp/wt-$tag" "$tag"
+
+            # Immer die aktuelle config.mts + versions.json verwenden,
+            # damit auch ältere Tags das Versions-Dropdown bekommen
+            cp /tmp/config.mts.latest "/tmp/wt-$tag/.vitepress/config.mts"
+            cp /tmp/versions.json.latest "/tmp/wt-$tag/.vitepress/versions.json"
+
+            # Vorhandene node_modules wiederverwenden (spart Build-Zeit)
+            ln -s "$PWD/node_modules" "/tmp/wt-$tag/node_modules"
+
+            VP_BASE="/$tag/" VP_VERSION="$tag" npx vitepress build "/tmp/wt-$tag" --outDir "$PWD/.vitepress/dist/$tag"
+
+            git worktree remove --force "/tmp/wt-$tag"
+          done < tags.txt
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
