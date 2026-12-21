@@ -84,7 +84,7 @@ function getSectionSidebar() {
           : []
 
         return {
-          text: mod.version ? `${mod.name} (v${mod.version})` : mod.name,
+          text: mod.name,
           link: `/content/${mod.slug}/docs/${section.key}`,
           ...(subItems.length > 0 ? { collapsed: true, items: subItems } : {})
         }
