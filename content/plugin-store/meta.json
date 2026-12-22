@@ -3,10 +3,10 @@
   "pluginId": "plugin-store",
   "name": "Plugin-Store & Updates",
   "description": "Katalog, kompatible GitHub-Releases (SDK 3.0), Ein-Klick-Installation, Updates und Versions-Rollback.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "sdkVersion": "3.0",
   "catalogCategory": "core",
   "navigationSection": null,
   "repository": "moritztw/SidelineOS-plugin-store",
-  "syncedAt": "2026-12-14T12:14:54.011Z"
+  "syncedAt": "2026-12-22T12:19:41.635Z"
 }
